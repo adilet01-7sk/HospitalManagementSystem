@@ -4,14 +4,12 @@ public class Patient extends Person implements Billable {
     private String diagnosis;
     private double outstandingBalance;
 
-    // Default constructor
     public Patient() {
         super();
         this.diagnosis = "Not assigned";
         this.outstandingBalance = 0;
     }
 
-    // Parameterized constructor
     public Patient(String name, int age, String diagnosis, double balance) {
         super(name, age);
 
@@ -19,7 +17,6 @@ public class Patient extends Person implements Billable {
         setOutstandingBalance(balance);
     }
 
-    // Getters
     public String getDiagnosis() {
         return diagnosis;
     }
@@ -28,7 +25,6 @@ public class Patient extends Person implements Billable {
         return outstandingBalance;
     }
 
-    // Setters
     public void setDiagnosis(String diagnosis) {
         if (diagnosis != null && !diagnosis.isBlank()) {
             this.diagnosis = diagnosis;
@@ -45,7 +41,6 @@ public class Patient extends Person implements Billable {
         }
     }
 
-    // Add charge
     @Override
     public boolean addCharge(double amount) {
 
@@ -63,7 +58,6 @@ public class Patient extends Person implements Billable {
         return true;
     }
 
-    // Pay bill
     @Override
     public boolean payBill(double amount) {
 
